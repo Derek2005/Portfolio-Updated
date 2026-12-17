@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uvie Udjo | Junior software developer</title>
+  <meta name="claude:search" content="A personal portfolio website for a junior software developer, with Home, About, Skills, Projects and Contact sections plus a details page for each project. Visitors can filter projects by language, open case studies and send a message through a checked contact form. Bold deep teal and white design with a code editor and app dashboard illustration, like a developer resume site.">
+  <meta name="description" content="Portfolio of Uvie Udjo, a Computer Programming graduate from Durham College in Oshawa, Ontario.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Header and navigation -->
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#home" class="logo">Uvie Udjo<span>.</span></a>
+
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Theme</span></button></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Home -->
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="status"><span class="pulse" aria-hidden="true"></span> Open to junior developer roles</p>
+          <h1>I build software that keeps <em>real data</em> in order.</h1>
+          <p class="lead">I'm Uvie, a Computer Programming graduate from Durham College in Oshawa, Ontario. I write clean <span id="typed">C#</span><span class="cursor" aria-hidden="true">|</span> and design the databases behind it.</p>
+          <div class="buttons">
+            <a href="#projects" class="btn btn-light">See my work</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- editor + dashboard mock-up, all CSS, no images -->
+        <div class="hero-art" aria-hidden="true">
+          <figure class="code-window">
+            <div class="window-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="file-name">GradeService.cs</span>
+            </div>
+<pre><code><span class="k">public decimal</span> CalculateGpa(<span class="t">Student</span> s)
+{
+    <span class="k">var</span> graded = s.Grades
+        .Where(e =&gt; e.Grade != <span class="k">null</span>);
+
+    <span class="k">if</span> (!graded.Any()) <span class="k">return</span> <span class="n">0</span>;
+
+    <span class="k">decimal</span> points = graded.Sum(e =&gt;
+        <span class="t">GradeScale</span>.ToPoints(e.Grade) * e.Credits);
+
+    <span class="k">return</span> <span class="t">Math</span>.Round(points /
+        graded.Sum(e =&gt; e.Credits), <span class="n">2</span>);
+}</code></pre>
+          </figure>
+
+          <div class="mini-dash">
+            <p class="md-title">Dashboard</p>
+            <div class="md-stats">
+              <div><b>248</b><span>Students</span></div>
+              <div><b>3.21</b><span>Avg GPA</span></div>
+            </div>
+            <div class="md-bars">
+              <i style="--h:22%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:95%"></i><i style="--h:55%"></i>
+            </div>
+            <p class="md-axis"><span>&lt;2</span><span>2</span><span>2.5</span><span>3</span><span>3.5+</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- facts -->
+      <div class="wrap facts">
+        <div><b>7</b><span>programming languages</span></div>
+        <div><b>2</b><span>projects with full write-ups</span></div>
+        <div><b>Durham College</b><span>Computer Programming diploma</span></div>
+        <div><b>Oshawa, ON</b><span>open to GTA, Durham and remote</span></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="wrap about-grid">
+        <h2 class="reveal">A programmer who cares about the boring parts: <em>clean data, clear code, and things that work.</em></h2>
+        <div class="reveal">
+          <p>I recently finished the Computer Programming diploma at Durham College. The program gave me a solid base in object-oriented programming, relational databases and web development, plus a lot of practice working on code in a team.</p>
+          <p>What I enjoy most is the full path from idea to working tool: planning how data should be stored, writing the logic that works with it, and building an interface people can pick up without a manual.</p>
+          <p>I learn new tools quickly, I test my own work, and I ask good questions when I'm stuck. I'm looking for my first developer role where I can keep learning from experienced people.</p>
+        </div>
+      </div>
+
+      <!-- how I work -->
+      <div class="wrap steps reveal">
+        <div class="step"><span class="step-n">Plan</span><p>Sketch the data model and the screens before writing code.</p></div>
+        <div class="step"><span class="step-n">Build</span><p>Small, readable classes with one job each, committed often with Git.</p></div>
+        <div class="step"><span class="step-n">Check</span><p>Validate every input, test the edge cases, and write down how it works.</p></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section section-tint">
+      <div class="wrap">
+        <h2 class="reveal">Skills</h2>
+        <!-- filled in by script.js -->
+        <div class="skill-groups" id="skillGroups"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="projects-head">
+          <h2 class="reveal">Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects by language">
+            <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" data-filter="csharp" aria-pressed="false">C#</button>
+            <button class="filter" data-filter="sql" aria-pressed="false">SQL</button>
+            <button class="filter" data-filter="web" aria-pressed="false">HTML, CSS, JS</button>
+          </div>
+        </div>
+
+        <div class="project-list">
+
+          <!-- featured -->
+          <article class="project project-featured reveal" data-tags="csharp sql">
+            <a href="projects/student-management-system.html" class="project-art art-sms" aria-hidden="true" tabindex="-1">
+              <div class="app-mock">
+                <div class="am-side"><i class="on"></i><i></i><i></i><i></i></div>
+                <div class="am-main">
+                  <div class="am-cards"><span><b>248</b>students</span><span><b>3.21</b>avg GPA</span><span><b>12</b>courses</span></div>
+                  <div class="am-table">
+                    <span>1001</span><span>A. Singh</span><span>3.84</span>
+                    <span>1002</span><span>J. Moreau</span><span>3.12</span>
+                    <span>1003</span><span>K. Osei</span><span>2.95</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="project-body">
+              <p class="kicker">Featured project &middot; Desktop app</p>
+              <h3><a href="projects/student-management-system.html">Student Management System</a></h3>
+              <p>A records system for a small school. Staff log in, manage students and courses, enter grades, and the app works out each student's GPA. A dashboard flags students at risk, and any list can be exported to CSV. 40 automated tests back it up.</p>
+              <ul class="feature-list">
+                <li>Secure login with salted PBKDF2 password hashing</li>
+                <li>Grades and credit-weighted GPA on a 4.0 scale</li>
+                <li>Dashboard with GPA and program charts and an at-risk list</li>
+                <li>CSV export, protected against spreadsheet formula injection</li>
+              </ul>
+              <ul class="tags"><li>C#</li><li>.NET 8</li><li>SQLite</li><li>Windows Forms</li><li>xUnit</li></ul>
+              <div class="project-links">
+                <a href="projects/student-management-system.html" class="btn btn-primary">Read the case study</a>
+                <a href="https://github.com/Derek2005/Student-Management-System" class="link">Code on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-tags="web">
+            <a href="projects/portfolio-website.html" class="project-art art-web" aria-hidden="true" tabindex="-1">
+              <div class="mini-browser">
+                <span class="bar"></span>
+                <span class="hero-block"></span>
+                <span class="line w60"></span>
+                <span class="line w80"></span>
+                <span class="blocks"><i></i><i></i><i></i></span>
+              </div>
+            </a>
+            <div class="project-body">
+              <p class="kicker">Website</p>
+              <h3><a href="projects/portfolio-website.html">Personal Portfolio Website</a></h3>
+              <p>This site. Responsive, built from scratch with no frameworks, and hosted free on GitHub Pages. It has a mobile menu, project filters, scroll animations, case study pages and a contact form that checks its fields.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+              <div class="project-links">
+                <a href="projects/portfolio-website.html" class="btn btn-primary">Read the case study</a>
+                <a href="https://github.com/Derek2005/Derek2005.github.io" class="link">Code on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <p class="no-results" id="noResults" hidden>No projects in that language yet. More coming soon.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-dark">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>Let's work together.</h2>
+          <p>I'm open to junior developer roles, internships and co-op placements. Email is the fastest way to reach me.</p>
+
+          <div class="email-box">
+            <span id="emailText">uvie.udjo05@gmail.com</span>
+            <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+          </div>
+
+          <ul class="contact-list">
+            <!-- CV lives in the site root as Uvie_Udjo_CV.pdf -->
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/uvie-udjo">linkedin.com/in/uvie-udjo</a></li>
+            <li><span>GitHub</span><a href="https://github.com/Derek2005">github.com/Derek2005</a></li>
+            <li><span>CV</span><a href="Uvie_Udjo_CV.pdf" download>Download CV</a></li>
+            <li><span>Location</span>Oshawa, Ontario</li>
+          </ul>
+        </div>
+
+        <!-- validated in script.js, then opens a mailto: (no backend) -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <p class="error" id="nameError"></p>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <p class="error" id="emailError"></p>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <p class="error" id="messageError"></p>
+
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span class="year"></span> Uvie Udjo &middot; Built by hand with HTML, CSS and JavaScript</p>
+      <a href="#home" class="to-top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

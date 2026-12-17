@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Portfolio Website | Uvie Udjo</title>
+  <meta name="description" content="Case study: a responsive portfolio site built with plain HTML, CSS and JavaScript and hosted on GitHub Pages.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../index.html" class="logo">Uvie Udjo<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects" class="active">Projects</a></li>
+        <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Theme</span></button></li>
+        <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="wrap">
+        <a href="../index.html#projects" class="back">&larr; All projects</a>
+        <h1>Personal Portfolio Website</h1>
+        <p class="lead">The site you're on. I built it from a blank file with plain HTML, CSS and JavaScript, so every line is mine and I can explain all of it.</p>
+
+        <div class="case-meta">
+          <div><span>Type</span><b>Responsive website</b></div>
+          <div><span>Built with</span><b>HTML, CSS, JavaScript</b></div>
+          <div><span>Hosting</span><b>GitHub Pages (free)</b></div>
+          <div><span>Links</span><b><a href="https://github.com/Derek2005/Derek2005.github.io" style="color:#fff">Code on GitHub</a></b></div>
+        </div>
+        <div style="height:56px"></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="wrap">
+
+        <section class="case-section reveal">
+          <h2>The goal</h2>
+          <div>
+            <p>I wanted one link I could put on my resume that shows who I am and what I can build. It had to load fast, work well on a phone, be easy for me to update, and cost nothing to host.</p>
+            <p>I chose not to use a framework or a template. A hiring manager can open any file and see code I wrote and understand.</p>
+          </div>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>Features</h2>
+          <div class="feature-grid">
+            <div class="feature"><span class="ico" aria-hidden="true">01</span><h3>Responsive layout</h3><p>CSS Grid and media queries rearrange every section for phones, tablets and desktops.</p></div>
+            <div class="feature"><span class="ico" aria-hidden="true">02</span><h3>Mobile menu</h3><p>The menu folds into a hamburger button on small screens and closes itself after you pick a link.</p></div>
+            <div class="feature"><span class="ico" aria-hidden="true">03</span><h3>Project filters</h3><p>Buttons show only the projects that use a chosen language, using data attributes on each card.</p></div>
+            <div class="feature"><span class="ico" aria-hidden="true">04</span><h3>Scroll effects</h3><p>The menu highlights the section on screen, and content fades in as you scroll, using IntersectionObserver.</p></div>
+            <div class="feature"><span class="ico" aria-hidden="true">05</span><h3>Checked contact form</h3><p>The form explains any mistake under the field before it opens your email app with the message written.</p></div>
+            <div class="feature"><span class="ico" aria-hidden="true">06</span><h3>Dark mode and accessibility</h3><p>Follows your system's dark mode, works with a keyboard, and turns animations off if you've asked for less motion.</p></div>
+          </div>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>How it's organized</h2>
+          <div>
+            <p>Each file has one job, the same idea as the layers in my Student Management System.</p>
+            <div class="flow">
+              <div class="flow-row"><b>HTML</b><p>The content and structure: <code>index.html</code> for the home page and one page per project in <code>/projects</code>.</p></div>
+              <div class="flow-row"><b>CSS</b><p>All the styling in <code>css/style.css</code>. Colours are variables at the top, so the whole look can change in one place.</p></div>
+              <div class="flow-row"><b>JavaScript</b><p>The interactive parts in <code>js/script.js</code>, in small numbered blocks that each do one thing.</p></div>
+              <div class="flow-row"><b>GitHub Pages</b><p>Serves the files straight from the repository. Every commit updates the live site.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>A closer look: filters</h2>
+          <div>
+            <p>Each project card lists its languages in a <code>data-tags</code> attribute. When a filter button is clicked, the script checks every card and hides the ones that don't match.</p>
+            <div class="copy-wrap">
+              <button class="copy-btn" type="button" data-copy="filterCode">Copy</button>
+<pre class="snippet" id="filterCode">projects.forEach(card =&gt; {
+  const match = filter === "all" ||
+    card.dataset.tags.split(" ").includes(filter);
+  card.hidden = !match;
+});</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section reveal">
+          <h2>What I learned</h2>
+          <ul class="learned">
+            <li><b>Mobile first saves time.</b> Checking the phone layout at every step was easier than fixing it all at the end.</li>
+            <li><b>CSS variables keep a design consistent.</b> One list of colours meant every page matched without copying values around.</li>
+            <li><b>Small JavaScript goes a long way.</b> A few short functions made the site feel interactive without any library.</li>
+            <li><b>Accessibility is built in, not bolted on.</b> Labels, focus outlines and a skip link cost a few lines and make the site usable for everyone.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="next-project">
+      <div class="wrap">
+        <a href="student-management-system.html">
+          <div><span>Next project</span><strong>Student Management System</strong></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span class="year"></span> Uvie Udjo</p>
+      <a href="../index.html#contact" class="to-top">Get in touch</a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

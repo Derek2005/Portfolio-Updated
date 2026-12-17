@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System | Uvie Udjo</title>
+  <meta name="description" content="Case study: a C# and SQLite desktop app with login, grades and GPA, a dashboard and CSV export.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../index.html" class="logo">Uvie Udjo<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects" class="active">Projects</a></li>
+        <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Theme</span></button></li>
+        <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Title and quick facts -->
+    <section class="case-hero">
+      <div class="wrap">
+        <a href="../index.html#projects" class="back">&larr; All projects</a>
+        <h1>Student Management System</h1>
+        <p class="lead">A desktop app that lets school staff sign in, manage students and courses, record grades and see each student's GPA, with a dashboard for the big picture and CSV export for reports.</p>
+
+        <div class="case-meta">
+          <div><span>Type</span><b>Windows desktop app</b></div>
+          <div><span>Built with</span><b>C# 12, .NET 8, Windows Forms</b></div>
+          <div><span>Data and tests</span><b>SQLite, 40 xUnit tests</b></div>
+          <div><span>Links</span><b><a href="https://github.com/Derek2005/Student-Management-System" style="color:#fff">Code on GitHub</a></b></div>
+        </div>
+
+        <!-- dashboard mock-up -->
+        <div class="case-shot">
+          <div class="shot" role="img" aria-label="The app's dashboard: cards for students, courses, average GPA and students at risk, bar charts of students by GPA band and by program, and the top students by GPA.">
+            <div class="shot-side">
+              <b>SMS</b>
+              <p class="on">Dashboard</p>
+              <p>Students</p>
+              <p>Courses</p>
+              <p>Grades</p>
+              <p>Change password</p>
+              <p>Sign out</p>
+            </div>
+            <div class="shot-main">
+              <div class="shot-top">
+                <h4>Dashboard</h4>
+                <span class="shot-btn">Export to CSV</span>
+              </div>
+              <div class="shot-cards">
+                <div><span>Students</span><b>248</b></div>
+                <div><span>Courses</span><b>12</b></div>
+                <div><span>Average GPA</span><b>3.21</b></div>
+                <div><span>At risk (GPA under 2.0)</span><b>17</b></div>
+              </div>
+              <div class="shot-row">
+                <div class="shot-panel">
+                  <h5>Students by GPA band</h5>
+                  <div class="shot-chart">
+                    <div><i style="height:18%"></i>&lt;2.0</div>
+                    <div><i style="height:46%"></i>2.0&ndash;2.9</div>
+                    <div><i style="height:100%"></i>3.0&ndash;3.4</div>
+                    <div><i style="height:62%"></i>3.5&ndash;4.0</div>
+                  </div>
+                </div>
+                <div class="shot-panel">
+                  <h5>Students by program</h5>
+                  <div class="shot-chart">
+                    <div><i style="height:100%"></i>CPP</div>
+                    <div><i style="height:70%"></i>CPA</div>
+                    <div><i style="height:48%"></i>BUS</div>
+                    <div><i style="height:30%"></i>NUR</div>
+                  </div>
+                </div>
+                <div class="shot-panel shot-list">
+                  <h5>Top 5 students by GPA</h5>
+                  <p>Amara Singh <span>3.96</span></p>
+                  <p>Kwame Osei <span>3.88</span></p>
+                  <p>Julie Moreau <span>3.81</span></p>
+                  <p>Daniel Reyes <span>3.74</span></p>
+                  <p>Priya Nair <span>3.70</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="sample">Screen drawn for this page with sample data.</p>
+    </div>
+
+    <div class="case-body">
+      <div class="wrap">
+
+        <!-- The problem -->
+        <section class="case-section reveal">
+          <h2>The problem</h2>
+          <div>
+            <p>Small schools and training centres often keep student records in spreadsheets. Spreadsheets are easy to start with, but they let anyone edit anything, they don't stop duplicate or invalid entries, and working out a GPA means fiddly formulas that break when a column moves.</p>
+            <p>I wanted to build a proper tool for this job: one place to keep students, courses and grades, with rules that keep the data clean and calculations that are always right.</p>
+          </div>
+        </section>
+
+        <!-- Features -->
+        <section class="case-section reveal">
+          <h2>What it does</h2>
+          <div class="feature-grid">
+            <div class="feature">
+              <span class="ico" aria-hidden="true">01</span>
+              <h3>Secure login</h3>
+              <p>Staff sign in before they see any records. Passwords are hashed with salted PBKDF2-SHA256 (100,000 rounds) and checked with a constant-time compare. Wrong usernames and wrong passwords get the same message, the window closes after 5 failed tries, and staff can change their password.</p>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">02</span>
+              <h3>Student records</h3>
+              <p>Add, search, update and delete students. Every form lists all of its problems at once, such as a bad email or a student number that's already taken.</p>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">03</span>
+              <h3>Grades and GPA</h3>
+              <p>Record a letter grade for each student, course and term. GPA is credit-weighted on a 4.0 scale and calculated in SQL every time it's needed, so it can never go out of date.</p>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">04</span>
+              <h3>Dashboard</h3>
+              <p>Cards for students, courses, average GPA and students at risk (GPA under 2.0). Two bar charts, students by GPA band and by program, drawn by a custom control I wrote with GDI+. Plus a top 5 list and an at-risk list.</p>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">05</span>
+              <h3>CSV export</h3>
+              <p>Export the list on screen to a CSV file that opens in Excel. Values are quoted properly, and anything that looks like a formula is escaped, so a cell can't run code in a spreadsheet.</p>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">06</span>
+              <h3>Automated tests</h3>
+              <p>40 xUnit tests cover the business rules, password hashing, GPA and the repositories. Each run uses a fresh temporary SQLite file, so tests never affect each other.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it's built -->
+        <section class="case-section reveal">
+          <h2>How it's built</h2>
+          <div>
+            <p>The code is split into three layers. Each one has a single job and only talks to the layer next to it, which makes the app easier to test and change.</p>
+            <div class="flow">
+              <div class="flow-row"><b>Windows Forms</b><p>The screens. They show data and pass what the user typed to the service layer. No SQL or business rules live here.</p></div>
+              <div class="flow-row"><b>Services</b><p>The rules: who can log in, what counts as a valid student, how a GPA is calculated, what goes in an export.</p></div>
+              <div class="flow-row"><b>Repositories</b><p>The only code that talks to the database, each behind an interface such as <code>IStudentRepository</code> so services can be tested on their own. Every query uses parameters, which blocks SQL injection.</p></div>
+              <div class="flow-row"><b>SQLite</b><p>A single database file, read through Microsoft.Data.Sqlite with plain SQL. No server to install.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Database -->
+        <section class="case-section reveal">
+          <h2>The database</h2>
+          <div>
+            <p>Four tables, linked by foreign keys. A row in <code>Grades</code> joins one student to one course for one term, so a student can take many courses and a course can have many students. The database itself enforces the rules: deleting a student removes their grades, a course with grades can't be deleted, and the same student can't get two grades for one course in one term.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Table</th><th>Holds</th><th>Key columns</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Users</code></td><td>Staff logins</td><td>Username, PasswordHash (iterations, salt and hash together)</td></tr>
+                  <tr><td><code>Students</code></td><td>Student details</td><td>StudentNumber, Name, Email, Program</td></tr>
+                  <tr><td><code>Courses</code></td><td>Courses offered</td><td>Code, Title, Credits</td></tr>
+                  <tr><td><code>Grades</code></td><td>Who took what, when, and the grade</td><td>StudentId, CourseId, Term, LetterGrade. Unique on student, course and term</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Code sample -->
+        <section class="case-section reveal">
+          <h2>A closer look: GPA</h2>
+          <div>
+            <p>GPA is a credit-weighted average, so a 3-credit A counts for more than a 1-credit A. Each letter grade maps to points:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>A+ / A</th><th>A-</th><th>B+</th><th>B</th><th>B-</th><th>C+</th><th>C</th><th>C-</th><th>D+</th><th>D</th><th>F</th></tr></thead>
+                <tbody><tr><td>4.0</td><td>3.7</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.3</td><td>2.0</td><td>1.7</td><td>1.3</td><td>1.0</td><td>0.0</td></tr></tbody>
+              </table>
+            </div>
+            <p style="margin-top:1em">The app works out GPA in SQL whenever it loads students, and never stores it, so it can't fall out of step with the grades. A C# version of the same calculation, simplified below, is checked against the SQL in the tests.</p>
+            <div class="copy-wrap">
+              <button class="copy-btn" type="button" data-copy="gpaCode">Copy</button>
+<pre class="snippet" id="gpaCode">public decimal CalculateGpa(Student student)
+{
+    var graded = student.Grades.ToList();
+
+    if (graded.Count == 0) return 0;
+
+    decimal points  = graded.Sum(g =&gt; GradeScale.ToPoints(g.LetterGrade) * g.Credits);
+    decimal credits = graded.Sum(g =&gt; g.Credits);
+
+    return Math.Round(points / credits, 2);
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- What i learned -->
+        <section class="case-section reveal">
+          <h2>What I learned</h2>
+          <ul class="learned">
+            <li><b>Separating layers pays off.</b> Because the GPA logic lives in a service, not in a form, I could test it on its own and change the screens without touching it.</li>
+            <li><b>Security is a habit, not a feature.</b> Salted password hashing, parameterized queries and safe CSV output were much easier to build in from the start than to add later.</li>
+            <li><b>Validate early, explain clearly.</b> Showing every form error at once, in plain words, made the app far less frustrating to use.</li>
+            <li><b>Let the database enforce the rules.</b> Foreign keys and a unique constraint catch bad data even if a bug slips past the code.</li>
+            <li><b>Interfaces make testing easy.</b> Putting each repository behind an interface meant the 40 tests could check every layer on its own.</li>
+          </ul>
+        </section>
+
+        <!-- Next steps -->
+        <section class="case-section reveal">
+          <h2>What's next</h2>
+          <div>
+            <p>Ideas I'd like to add: separate roles for teachers and administrators, printable transcripts as PDF, and a web version using ASP.NET so staff can use it from any browser.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- next project -->
+    <section class="next-project">
+      <div class="wrap">
+        <a href="portfolio-website.html">
+          <div><span>Next project</span><strong>Personal Portfolio Website</strong></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; <span class="year"></span> Uvie Udjo</p>
+      <a href="../index.html#contact" class="to-top">Get in touch</a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
